@@ -7,7 +7,7 @@ Site estático criado com base na identidade visual enviada para a Dra. Bianca P
 - `index.html`: conteúdo da página, SEO básico e dados estruturados.
 - `styles.css`: identidade visual, responsividade e layout.
 - `script.js`: menu mobile, filtro de tratamentos e preparo da mensagem de contato.
-- `assets/`: imagens da marca copiadas para uso no site.
+- `assets/`: imagens da marca, fotos da Dra. Bianca, consultório e referência do prédio.
 - `politica-privacidade.html`: política base para revisar antes da publicação.
 - `assets/favicon.png` e `assets/apple-touch-icon.png`: ícones do navegador e atalho mobile.
 
@@ -28,7 +28,8 @@ Site estático criado com base na identidade visual enviada para a Dra. Bianca P
 - Procedimentos: tratamento de canal, restauração e raspagem.
 - Política de privacidade base em `politica-privacidade.html`.
 - Avaliações públicas do Google: nota 4,6, 14 avaliações e temas recorrentes sobre atenção, competência, disponibilidade e atendimento humano.
-- Fotos profissionais públicas do Instagram aplicadas como rascunho: `assets/dra-bianca-profissional.jpg` e `assets/dra-bianca-jaleco.jpg`.
+- Fotos novas aplicadas: `assets/dra-bianca-profissional.jpg`, `assets/dra-bianca-sorriso.jpg`, `assets/consultorio-dra-bianca.jpg` e `assets/predio-clinica-dra-bianca.jpg`.
+- Fotos clínicas de boca e radiografias não foram aplicadas na landing page para manter a primeira impressão mais acolhedora e evitar exposição de paciente sem autorização formal.
 
 ## Melhorias aplicadas na rodada final
 
@@ -51,6 +52,6 @@ Site estático criado com base na identidade visual enviada para a Dra. Bianca P
 - Confirmar se o foco comercial principal será tratamento de canal, restauração ou raspagem.
 - Enviar bio oficial da Dra. Bianca, se quiser substituir o texto provisório.
 - Enviar depoimentos reais somente se houver autorização dos pacientes.
-- Confirmar autorização de uso das fotos extraídas do Instagram ou substituir por arquivos originais enviados pela Dra. Bianca.
+- Confirmar autorização final de uso das fotos enviadas pela Dra. Bianca.
 - Revisar a política de privacidade antes da publicação definitiva.
 - Revisar periodicamente a nota e a quantidade de avaliações no Google, pois esses números podem mudar.
