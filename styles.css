@@ -355,29 +355,28 @@ h1 {
 .hero-portrait {
   position: absolute;
   right: max(44px, calc((100vw - 1180px) / 2));
-  bottom: 44px;
+  bottom: 38px;
   z-index: 1;
-  width: min(29vw, 350px);
+  width: min(24vw, 288px);
   margin: 0;
 }
 
 .hero-portrait img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
-  object-position: center top;
+  object-position: center center;
   border: 1px solid rgba(255, 255, 255, 0.62);
   border-radius: 8px;
   box-shadow: 0 28px 80px rgba(45, 39, 40, 0.24);
 }
 
 .hero-portrait figcaption {
-  position: absolute;
-  left: 18px;
-  bottom: 18px;
+  position: static;
   display: grid;
   gap: 2px;
-  min-width: 170px;
+  margin-top: 10px;
   padding: 12px 14px;
   background: rgba(251, 248, 246, 0.92);
   border: 1px solid rgba(139, 85, 100, 0.2);
@@ -784,21 +783,23 @@ h1 {
   box-shadow: 0 16px 40px rgba(45, 39, 40, 0.12);
 }
 
-.doctor-photo-main {
+.doctor-photo-stack .doctor-photo-main {
+  display: block;
   width: 100%;
-  height: 400px;
-  object-position: center top;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-position: center center;
 }
 
 .doctor-photo-stack .doctor-photo-secondary {
   position: absolute;
   right: 18px;
   bottom: 18px;
-  width: 36%;
-  height: 160px;
-  aspect-ratio: 1 / 1;
+  width: 34%;
+  height: auto;
+  aspect-ratio: 9 / 16;
   border: 6px solid #fdfafa;
-  object-position: center center;
+  object-position: center top;
 }
 
 .brand-panel div {
@@ -1091,7 +1092,7 @@ details p {
 
 .arrival-preview {
   display: grid;
-  grid-template-columns: 118px minmax(0, 1fr);
+  grid-template-columns: 124px minmax(0, 1fr);
   gap: 16px;
   align-items: center;
   margin: 0;
@@ -1100,8 +1101,9 @@ details p {
 }
 
 .arrival-preview img {
-  width: 118px;
-  aspect-ratio: 4 / 3;
+  display: block;
+  width: 124px;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center bottom;
   border-radius: 8px;
@@ -1688,12 +1690,12 @@ body.show-whatsapp .whatsapp-float {
   }
 
   .doctor-photo-main {
-    height: 330px;
+    aspect-ratio: 3 / 4;
   }
 
   .doctor-photo-stack .doctor-photo-secondary {
     width: 34%;
-    height: 118px;
+    aspect-ratio: 9 / 16;
   }
 
   .arrival-preview {
@@ -1702,7 +1704,7 @@ body.show-whatsapp .whatsapp-float {
 
   .arrival-preview img {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 5;
   }
 
   .timeline p {
