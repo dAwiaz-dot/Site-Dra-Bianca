@@ -357,16 +357,14 @@ h1 {
   right: max(44px, calc((100vw - 1180px) / 2));
   bottom: 38px;
   z-index: 1;
-  width: min(24vw, 288px);
+  width: min(24vw, 300px);
   margin: 0;
 }
 
 .hero-portrait img {
   display: block;
   width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  object-position: center center;
+  height: auto;
   border: 1px solid rgba(255, 255, 255, 0.62);
   border-radius: 8px;
   box-shadow: 0 28px 80px rgba(45, 39, 40, 0.24);
@@ -541,6 +539,7 @@ h1 {
 .priority-care h2,
 .process h2,
 .proof h2,
+.clinic-gallery h2,
 .faq h2,
 .location h2,
 .contact h2 {
@@ -773,33 +772,23 @@ h1 {
 
 .doctor-photo-stack {
   position: relative;
-  min-height: 440px;
   padding: 18px;
   background: linear-gradient(135deg, #fff, var(--rose-mist));
 }
 
 .doctor-photo-stack img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 8px;
   box-shadow: 0 16px 40px rgba(45, 39, 40, 0.12);
 }
 
 .doctor-photo-stack .doctor-photo-main {
-  display: block;
   width: 100%;
-  height: auto;
   aspect-ratio: 3 / 4;
+  object-fit: cover;
   object-position: center center;
-}
-
-.doctor-photo-stack .doctor-photo-secondary {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  width: 34%;
-  height: auto;
-  aspect-ratio: 9 / 16;
-  border: 6px solid #fdfafa;
-  object-position: center top;
 }
 
 .brand-panel div {
@@ -820,6 +809,84 @@ h1 {
 .brand-panel p {
   margin: 10px 0 0;
   color: var(--muted);
+}
+
+.clinic-gallery {
+  background: var(--paper);
+}
+
+.clinic-heading {
+  max-width: 760px;
+}
+
+.clinic-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  isolation: isolate;
+}
+
+.clinic-photo {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  background: var(--ivory);
+  border: 1px solid rgba(139, 85, 100, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(45, 39, 40, 0.06);
+  outline: none;
+  transform-origin: center;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.clinic-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.clinic-photo:hover,
+.clinic-photo:focus-visible {
+  z-index: 2;
+  border-color: rgba(139, 85, 100, 0.42);
+  box-shadow: 0 28px 70px rgba(45, 39, 40, 0.16);
+  transform: translateY(-5px) scale(1.02);
+}
+
+.clinic-photo:hover img,
+.clinic-photo:focus-visible img {
+  transform: none;
+}
+
+.clinic-photo figcaption {
+  padding: 14px 16px;
+  color: var(--sage);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  transition: color 220ms ease, background-color 220ms ease;
+}
+
+.clinic-photo:hover figcaption,
+.clinic-photo:focus-visible figcaption {
+  color: var(--rose);
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinic-photo,
+  .clinic-photo img,
+  .clinic-photo figcaption {
+    transition: none;
+  }
+
+  .clinic-photo:hover,
+  .clinic-photo:focus-visible,
+  .clinic-photo:hover img,
+  .clinic-photo:focus-visible img {
+    transform: none;
+  }
 }
 
 .process {
@@ -1103,9 +1170,7 @@ details p {
 .arrival-preview img {
   display: block;
   width: 124px;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center bottom;
+  height: auto;
   border-radius: 8px;
 }
 
@@ -1463,6 +1528,7 @@ body.show-whatsapp .whatsapp-float {
   .process-grid,
   .process-list,
   .proof-grid,
+  .clinic-gallery-grid,
   .faq-grid,
   .location-grid,
   .contact-grid,
@@ -1472,6 +1538,11 @@ body.show-whatsapp .whatsapp-float {
 
   .trust-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .clinic-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .section,
@@ -1509,6 +1580,10 @@ body.show-whatsapp .whatsapp-float {
 @media (max-width: 680px) {
   body {
     font-size: 15px;
+  }
+
+  .clinic-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .site-header {
@@ -1646,6 +1721,7 @@ body.show-whatsapp .whatsapp-float {
   .priority-care h2,
   .process h2,
   .proof h2,
+  .clinic-gallery h2,
   .faq h2,
   .location h2,
   .contact h2 {
@@ -1689,22 +1765,13 @@ body.show-whatsapp .whatsapp-float {
     font-size: 24px;
   }
 
-  .doctor-photo-main {
-    aspect-ratio: 3 / 4;
-  }
-
-  .doctor-photo-stack .doctor-photo-secondary {
-    width: 34%;
-    aspect-ratio: 9 / 16;
-  }
-
   .arrival-preview {
     grid-template-columns: 1fr;
   }
 
   .arrival-preview img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    max-width: 320px;
   }
 
   .timeline p {
@@ -1730,5 +1797,11 @@ body.show-whatsapp .whatsapp-float {
     justify-content: center;
     column-gap: 8px;
     text-align: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .clinic-gallery-grid {
+    grid-template-columns: 1fr;
   }
 }

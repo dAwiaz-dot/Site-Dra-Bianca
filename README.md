@@ -28,7 +28,7 @@ Site estático criado com base na identidade visual enviada para a Dra. Bianca P
 - Procedimentos: tratamento de canal, restauração e raspagem.
 - Política de privacidade base em `politica-privacidade.html`.
 - Avaliações públicas do Google: nota 4,6, 14 avaliações e temas recorrentes sobre atenção, competência, disponibilidade e atendimento humano.
-- Fotos novas aplicadas: `assets/dra-bianca-profissional.jpg`, `assets/dra-bianca-sorriso.jpg`, `assets/consultorio-dra-bianca.jpg` e `assets/predio-clinica-dra-bianca.jpg`.
+- Fotos novas aplicadas: `assets/dra-bianca-profissional.jpg`, `assets/dra-bianca-sorriso.jpg`, `assets/consultorio-dra-bianca.jpg`, `assets/consultorio-dra-bianca-bancada.jpg`, `assets/consultorio-dra-bianca-cadeira.jpg` e `assets/predio-clinica-dra-bianca.jpg`.
 - Fotos clínicas de boca e radiografias não foram aplicadas na landing page para manter a primeira impressão mais acolhedora e evitar exposição de paciente sem autorização formal.
 
 ## Melhorias aplicadas na rodada final
