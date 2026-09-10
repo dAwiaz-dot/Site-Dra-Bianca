@@ -174,19 +174,20 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 44px;
   padding: 10px 18px;
   color: var(--paper);
-  background: var(--sage);
+  background: #25d366;
   border-radius: 8px;
   font-size: 13px;
   text-transform: uppercase;
-  box-shadow: 0 10px 24px rgba(70, 89, 85, 0.18);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
 }
 
 .header-cta:hover,
 .header-cta:focus-visible {
-  background: var(--rose);
+  background: #1da851;
 }
 
 .nav-toggle {
@@ -220,11 +221,20 @@ button {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url("assets/monograma-hero.png");
-  background-position: right center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  transform: scale(1.02);
+  background-color: var(--ivory);
+}
+
+.hero-watermark {
+  position: absolute;
+  z-index: -1;
+  top: 56px;
+  right: max(24px, calc((100vw - 1180px) / 2 - 40px));
+  width: min(46vw, 560px);
+  height: auto;
+  margin: 0;
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
 }
 
 .hero-overlay {
@@ -232,8 +242,8 @@ button {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(251, 248, 246, 0.96) 0%, rgba(251, 248, 246, 0.9) 36%, rgba(251, 248, 246, 0.2) 76%),
-    linear-gradient(0deg, rgba(45, 39, 40, 0.12), rgba(45, 39, 40, 0.02));
+    linear-gradient(90deg, rgba(251, 248, 246, 0.95) 0%, rgba(251, 248, 246, 0.72) 48%, rgba(251, 248, 246, 0.28) 100%),
+    linear-gradient(0deg, rgba(45, 39, 40, 0.06), rgba(45, 39, 40, 0));
 }
 
 .hero-content {
@@ -301,6 +311,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 9px;
   min-height: 50px;
   padding: 12px 22px;
   border: 1px solid transparent;
@@ -309,6 +320,35 @@ h1 {
   font-weight: 700;
   text-transform: uppercase;
   transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.button-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.button-instagram {
+  color: var(--paper);
+  background: linear-gradient(135deg, #f5a45c, #b83a72 45%, #5b4499);
+  box-shadow: 0 16px 34px rgba(139, 85, 100, 0.2);
+}
+
+.button-instagram:hover,
+.button-instagram:focus-visible {
+  filter: brightness(1.08);
+}
+
+.button-whatsapp {
+  color: var(--paper);
+  background: #25d366;
+  box-shadow: 0 16px 34px rgba(37, 211, 102, 0.32);
+}
+
+.button-whatsapp:hover,
+.button-whatsapp:focus-visible {
+  background: #1da851;
 }
 
 .button:hover,
@@ -1405,14 +1445,16 @@ address a:focus-visible {
   bottom: 22px;
   z-index: 60;
   display: grid;
-  gap: 1px;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1px 12px;
   min-width: 176px;
   padding: 13px 16px;
   color: var(--paper);
-  background: #2f6d5e;
+  background: #25d366;
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 8px;
-  box-shadow: 0 18px 44px rgba(45, 39, 40, 0.26);
+  box-shadow: 0 18px 44px rgba(37, 211, 102, 0.32);
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
@@ -1427,7 +1469,66 @@ body.show-whatsapp .whatsapp-float {
 
 .whatsapp-float:hover,
 .whatsapp-float:focus-visible {
-  background: var(--rose);
+  background: #1da851;
+}
+
+.instagram-float {
+  position: fixed;
+  right: 22px;
+  bottom: 96px;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1px 12px;
+  min-width: 176px;
+  padding: 13px 16px;
+  color: var(--paper);
+  background: linear-gradient(135deg, #f5a45c, #b83a72 45%, #5b4499);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 8px;
+  box-shadow: 0 18px 44px rgba(45, 39, 40, 0.26);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 180ms ease, transform 180ms ease, filter 180ms ease;
+}
+
+body.show-whatsapp .instagram-float {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.instagram-float:hover,
+.instagram-float:focus-visible {
+  filter: brightness(1.08);
+}
+
+.instagram-float .button-icon {
+  grid-row: 1 / 3;
+  width: 24px;
+  height: 24px;
+}
+
+.instagram-float span {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.instagram-float small {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 11px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.whatsapp-float .button-icon {
+  grid-row: 1 / 3;
+  width: 24px;
+  height: 24px;
 }
 
 .whatsapp-float span {
@@ -1489,6 +1590,17 @@ body.show-whatsapp .whatsapp-float {
 }
 
 @media (max-width: 980px) {
+  .hero-media {
+    background-size: 460px auto;
+    background-position: top -60px right -140px;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(251, 248, 246, 0.97) 0%, rgba(251, 248, 246, 0.8) 55%, rgba(251, 248, 246, 0.4) 100%),
+      linear-gradient(0deg, rgba(45, 39, 40, 0.06), rgba(45, 39, 40, 0));
+  }
+
   .site-header {
     grid-template-columns: auto auto;
     padding: 12px 22px;
@@ -1544,10 +1656,6 @@ body.show-whatsapp .whatsapp-float {
   .hero {
     min-height: 700px;
     padding: 84px 24px 64px;
-  }
-
-  .hero-media {
-    background-position: 62% center;
   }
 
   h1 {
@@ -1616,6 +1724,10 @@ body.show-whatsapp .whatsapp-float {
 }
 
 @media (max-width: 680px) {
+  .hero-media {
+    background-image: none;
+  }
+
   body {
     font-size: 15px;
   }
@@ -1652,16 +1764,6 @@ body.show-whatsapp .whatsapp-float {
   .hero {
     min-height: 650px;
     padding: 64px 16px 42px;
-  }
-
-  .hero-media {
-    transform: none;
-  }
-
-  .hero-overlay {
-    background:
-      linear-gradient(90deg, rgba(251, 248, 246, 0.98) 0%, rgba(251, 248, 246, 0.88) 58%, rgba(251, 248, 246, 0.26) 100%),
-      linear-gradient(0deg, rgba(45, 39, 40, 0.12), rgba(45, 39, 40, 0.02));
   }
 
   h1 {
@@ -1830,11 +1932,21 @@ body.show-whatsapp .whatsapp-float {
     bottom: 14px;
     left: 16px;
     min-width: 0;
-    grid-template-columns: auto auto;
-    align-items: center;
+    grid-template-columns: auto 1fr;
     justify-content: center;
-    column-gap: 8px;
-    text-align: center;
+    column-gap: 12px;
+    text-align: left;
+  }
+
+  .instagram-float {
+    right: 16px;
+    bottom: 78px;
+    left: 16px;
+    min-width: 0;
+    grid-template-columns: auto 1fr;
+    justify-content: center;
+    column-gap: 12px;
+    text-align: left;
   }
 }
 
