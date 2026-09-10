@@ -13,7 +13,11 @@ Repo original: [dAwiaz-dot/Site-Dra-Bianca](https://github.com/dAwiaz-dot/Site-D
 
 ## Tipo
 
-Cliente novo
+Cliente ativo, site em produção
+
+**URL de produção:** https://www.drabiancapietrosante.com.br/ (Vercel,
+domínio próprio já configurado — confirmado idêntico ao conteúdo desse
+repo em 2026-08-19).
 
 ## Entregas previstas
 
@@ -23,7 +27,7 @@ Cliente novo
 
 - Todo o código do site fica direto na raiz dessa pasta (`index.html`,
   `styles.css`, `script.js`, `assets/`) — sem subpasta `site/`, diferente
-  de projetos Next.js como Adega-Alfenas.
+  de projetos Next.js como Du-Bebidas.
 - Detalhes de dados aplicados e pendências: ver `README.md` nessa pasta
   (já bem completo, mantido pelo trabalho anterior no repo original).
 
@@ -53,6 +57,10 @@ Bianca.
   - Depoimentos reais só com autorização dos pacientes.
   - Autorização final de uso das fotos enviadas pela Dra. Bianca.
   - Revisar `politica-privacidade.html` antes de publicar.
-- **Sem deploy configurado ainda.** Repo clonado, sem hospedagem definida
-  (Vercel/Netlify/Railway a decidir — provável Vercel/Netlify por ser
-  site estático sem backend).
+- **Sem pixel/rastreamento instalado.** Nem Meta Pixel nem Google Tag —
+  conferido no HTML local e no site ao vivo em 2026-08-19. Bloqueia
+  tráfego pago: precisa instalar antes de ligar qualquer campanha, senão
+  não dá pra otimizar por conversão.
+- **Tráfego pago:** cliente pediu início em 2026-08-19. Falta confirmar
+  se já existe conta de anúncios (Meta Business/Google Ads) da clínica
+  ou se precisa criar, e a verba mensal.
