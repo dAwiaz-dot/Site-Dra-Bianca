@@ -1,94 +1,132 @@
-const header = document.querySelector("[data-header]");
-const navToggle = document.querySelector(".nav-toggle");
-const navLinks = document.querySelectorAll(".site-nav a");
-const filterButtons = document.querySelectorAll("[data-filter]");
-const treatmentCards = document.querySelectorAll("[data-category]");
-const contactForm = document.querySelector("[data-contact-form]");
-const formStatus = document.querySelector("[data-form-status]");
-const menuLabel = navToggle?.querySelector(".sr-only");
+document.documentElement.classList.add("js");
+
 const clinicWhatsApp = "5511989268805";
-const whatsappLinks = document.querySelectorAll("[data-whatsapp-message]");
-const floatingWhatsApp = document.querySelector(".whatsapp-float");
+const buildWhatsAppUrl = (message) =>
+  `https://wa.me/${clinicWhatsApp}?text=${encodeURIComponent(message)}`;
 
-const buildWhatsAppUrl = (message) => {
-  const text = encodeURIComponent(message);
-  return `https://wa.me/${clinicWhatsApp}?text=${text}`;
-};
-
-whatsappLinks.forEach((link) => {
+// Links de WhatsApp com mensagem pré-preenchida
+document.querySelectorAll("[data-whatsapp-message]").forEach((link) => {
   const message = String(link.dataset.whatsappMessage || "").trim();
-
-  if (message && clinicWhatsApp) {
-    link.href = buildWhatsAppUrl(message);
-  }
+  if (message) link.href = buildWhatsAppUrl(message);
 });
 
-if (floatingWhatsApp) {
-  const toggleFloatingWhatsApp = () => {
-    document.body.classList.toggle("show-whatsapp", window.scrollY > 520);
-  };
+// Header + WhatsApp flutuante conforme rolagem
+const header = document.querySelector("[data-header]");
+const onScroll = () => {
+  const y = window.scrollY;
+  header?.classList.toggle("is-scrolled", y > 8);
+  document.body.classList.toggle("show-float", y > 480);
+};
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
 
-  toggleFloatingWhatsApp();
-  window.addEventListener("scroll", toggleFloatingWhatsApp, { passive: true });
-}
-
+// Menu mobile
+const navToggle = document.querySelector(".nav-toggle");
+const setMenu = (open) => {
+  header.classList.toggle("is-open", open);
+  document.body.classList.toggle("nav-open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+};
 if (navToggle && header) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = header.classList.toggle("is-open");
-    document.body.classList.toggle("nav-open", isOpen);
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-    if (menuLabel) {
-      menuLabel.textContent = isOpen ? "Fechar menu" : "Abrir menu";
+  navToggle.addEventListener("click", () => setMenu(!header.classList.contains("is-open")));
+  document.querySelectorAll(".site-nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header.classList.contains("is-open")) {
+      setMenu(false);
+      navToggle.focus();
     }
   });
+  window.matchMedia("(min-width: 921px)").addEventListener("change", (e) => e.matches && setMenu(false));
+}
 
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      header.classList.remove("is-open");
-      document.body.classList.remove("nav-open");
-      navToggle.setAttribute("aria-expanded", "false");
-      if (menuLabel) {
-        menuLabel.textContent = "Abrir menu";
-      }
+// Item ativo do menu
+const navLinks = [...document.querySelectorAll(".site-nav a[href^='#']")];
+if ("IntersectionObserver" in window) {
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${entry.target.id}`));
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  sections.forEach((s) => spy.observe(s));
+
+  // Reveal ao entrar na tela
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          reveal.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px" }
+  );
+  document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+}
+
+// Galeria com ampliação
+const lightbox = document.querySelector("[data-lightbox]");
+if (lightbox && typeof lightbox.showModal === "function") {
+  const img = lightbox.querySelector("[data-lightbox-img]");
+  const caption = lightbox.querySelector("[data-lightbox-caption]");
+  document.querySelectorAll("[data-full]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const thumb = btn.querySelector("img");
+      img.src = btn.dataset.full;
+      img.alt = thumb?.alt || "";
+      caption.textContent = btn.querySelector("span")?.textContent || "";
+      lightbox.showModal();
     });
+  });
+  lightbox.querySelector("[data-lightbox-close]").addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+} else {
+  document.querySelectorAll("[data-full]").forEach((btn) => {
+    btn.addEventListener("click", () => window.open(btn.dataset.full, "_blank", "noopener"));
   });
 }
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-
-    filterButtons.forEach((item) => {
-      item.classList.toggle("active", item === button);
-    });
-
-    treatmentCards.forEach((card) => {
-      const shouldShow = filter === "todos" || card.dataset.category === filter;
-      card.classList.toggle("is-hidden", !shouldShow);
-    });
-  });
-});
-
+// Formulário: monta a mensagem e abre o WhatsApp
+const contactForm = document.querySelector("[data-contact-form]");
+const formStatus = document.querySelector("[data-form-status]");
 if (contactForm && formStatus) {
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
-
-    const data = new FormData(contactForm);
-    const name = String(data.get("nome") || "").trim();
-    const phone = String(data.get("whatsapp") || "").trim();
-    const interest = String(data.get("interesse") || "").trim();
-    const message = String(data.get("mensagem") || "").trim();
-    const whatsappText = `Olá, Dra. Bianca! Gostaria de agendar uma avaliação.\nNome: ${name}\nWhatsApp: ${phone}\nInteresse: ${interest}\nMensagem: ${message}`;
-
-    if (clinicWhatsApp) {
-      window.location.href = buildWhatsAppUrl(whatsappText);
-      formStatus.textContent = "Abrindo WhatsApp para agendamento.";
-    } else {
-      formStatus.textContent = name
-        ? `${name}, mensagem pronta para envio pelo WhatsApp.`
-        : "Mensagem pronta para envio pelo WhatsApp.";
+    let firstInvalid = null;
+    contactForm.querySelectorAll("[required]").forEach((field) => {
+      const ok = field.value.trim() !== "";
+      field.setAttribute("aria-invalid", String(!ok));
+      if (!ok && !firstInvalid) firstInvalid = field;
+    });
+    if (firstInvalid) {
+      formStatus.textContent = "Preencha nome, WhatsApp e interesse para continuar.";
+      firstInvalid.focus();
+      return;
     }
-
+    const data = new FormData(contactForm);
+    const get = (k) => String(data.get(k) || "").trim();
+    const lines = [
+      "Olá, Dra. Bianca! Gostaria de agendar uma consulta.",
+      `Nome: ${get("nome")}`,
+      `WhatsApp: ${get("whatsapp")}`,
+      `Interesse: ${get("interesse")}`,
+    ];
+    if (get("mensagem")) lines.push(`Mensagem: ${get("mensagem")}`);
+    formStatus.textContent = "Abrindo o WhatsApp...";
+    window.location.href = buildWhatsAppUrl(lines.join("\n"));
     contactForm.reset();
   });
 }
+
+const year = document.querySelector("[data-year]");
+if (year) year.textContent = new Date().getFullYear();
