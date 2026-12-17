@@ -14,8 +14,9 @@ document.querySelectorAll("[data-whatsapp-message]").forEach((link) => {
 const header = document.querySelector("[data-header]");
 const onScroll = () => {
   const y = window.scrollY;
-  header?.classList.toggle("is-scrolled", y > 8);
-  document.body.classList.toggle("show-float", y > 480);
+  const heroEnd = (document.querySelector(".hero")?.offsetHeight || 600) - 80;
+  header?.classList.toggle("is-scrolled", y > heroEnd);
+  document.body.classList.toggle("show-float", y > heroEnd);
 };
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
@@ -54,6 +55,12 @@ if ("IntersectionObserver" in window) {
     { rootMargin: "-45% 0px -50% 0px" }
   );
   sections.forEach((s) => spy.observe(s));
+
+  // Esconde o botão flutuante quando o contato (com o CTA grande) está na tela
+  const contact = document.querySelector("#contato");
+  if (contact) {
+    new IntersectionObserver(([e]) => document.body.classList.toggle("hide-float", e.isIntersecting), { threshold: 0.15 }).observe(contact);
+  }
 
   // Reveal ao entrar na tela
   const reveal = new IntersectionObserver(
